@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+    <form method="post">
+        {% csrf_token %}
+        <h1 style='color: green'>Welcome Back</h1>
+        {% if error %}
+        <p>{{error}}</p>
+        {% endif %}
+
+        <label>
+            <span style='color: brown; font-weight: bold'>Username</span>
+            <input type="text" name='username' class='input' placeholder ='Enter username' required value={{username}} ><br><br>
+        </label>
+
+        <label>
+            <span style='color: brown; font-weight: bold'>Password</span>
+            <input type="password" name='password' class='input' placeholder='Enter password' required><br><br>
+        </label>
+
+        <button type='submit'>Login</button>
+        <p>Don't have an account? <a href="{% url 'register' %}" style='color: green; font-weight: bold'>Register</a></p>
+    </form>
+</section>
+{% endblock %}

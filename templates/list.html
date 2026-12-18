@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <h1 style='color: purple; text-align: center'>List of all posts</h1>
+
+        {% for p in posts %}
+            <div style='text-align: center'>
+                {% if p.image %}
+                    <img src="{{ p.image.url }}" alt="{{ p.title }}" style='width: 400px; height: 530px'>
+                {% else %}
+                    <p>No image</p>
+                {% endif %}
+                <p style='color: red; font-weight: bold'>title: {{ p.title }}</p>
+                <p >content: {{ p.content }}</p>
+                <p style='color: green; font-weight: bold'>author: {{ p.author.name }}</p>
+    </div>
+        {% empty %}
+                <p>No posts yet</p>
+        {% endfor %}
+{% endblock %}
